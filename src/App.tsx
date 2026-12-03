@@ -1028,6 +1028,11 @@ export default function App() {
                   onEditTestimonial={handleStartEditTestimonial}
                   onAddTestimonial={handleStartAddTestimonial}
                   onDeleteTestimonial={handleDeleteTestimonialAttempt}
+                  onSubmitReview={(newReview) => setTestimonials(prev => {
+                    const next = [newReview, ...prev];
+                    localStorage.setItem('cheema_testimonials_list', JSON.stringify(next));
+                    return next;
+                  })}
                   onMoveUp={(idx) => setTestimonials(prev => {
                     if (idx <= 0) return prev;
                     const arr = [...prev];
@@ -3453,6 +3458,7 @@ function Testimonials({
   onEditTestimonial, 
   onAddTestimonial, 
   onDeleteTestimonial,
+  onSubmitReview,
   onMoveUp,
   onMoveDown
 }: { 
@@ -3461,6 +3467,7 @@ function Testimonials({
   onEditTestimonial: (t: any, idx: number) => void; 
   onAddTestimonial: () => void; 
   onDeleteTestimonial: (idx: number) => void; 
+  onSubmitReview?: (review: any) => void;
   onMoveUp?: (idx: number) => void;
   onMoveDown?: (idx: number) => void;
 }) {
@@ -3485,7 +3492,7 @@ function Testimonials({
       city: city.trim()
     };
 
-    setList(prev => [newReview, ...prev]);
+    onSubmitReview?.(newReview);
     setIsModalOpen(false);
 
     // Reset fields
